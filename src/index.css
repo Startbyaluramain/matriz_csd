@@ -1,0 +1,113 @@
+@import "tailwindcss";
+
+@theme {
+  /* Start by Alura — Ensino Médio Brand Palette */
+  --color-brand-black: #1e1d1d;
+  --color-brand-surface: #262525;
+  --color-brand-surface-elevated: #2e2d2d;
+  --color-brand-offwhite: #f4f4f4;
+
+  /* Primary Colors */
+  --color-brand-red: #f80000;
+  --color-brand-blue: #31b1ff;
+  --color-brand-yellow: #ffcd40;
+
+  /* Secondary Accent Colors */
+  --color-brand-pink: #ff61fe;
+  --color-brand-purple: #ce66ff;
+  --color-brand-neon: #c8ff00;
+
+  /* Accessible Off-White Variants (Document & Print) */
+  --color-doc-red: #e20000;
+  --color-doc-blue: #2076aa;
+  --color-doc-pink: #bc26a0;
+  --color-doc-purple: #9a4cbf;
+  --color-doc-amber: #9c6500;
+
+  /* Brand Typography */
+  --font-display: "Cascadia Code", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-sans: "Bai Jamjuree", system-ui, -apple-system, sans-serif;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: #1e1d1d;
+    color: #f4f4f4;
+    scroll-behavior: smooth;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+  }
+
+  button, a, input, textarea, select {
+    &:focus-visible {
+      outline: 2px solid #c8ff00;
+      outline-offset: 2px;
+    }
+  }
+}
+
+/* Subtle technical HUD grid from Ensino Médio Brandbook (Page 12) */
+.hud-grid-bg {
+  background-color: #1e1d1d;
+  background-image:
+    linear-gradient(to right, rgba(244, 244, 244, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(244, 244, 244, 0.035) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+/* Signature Brandbook Gradients (Page 7) */
+.brand-gradient-strip {
+  background: linear-gradient(90deg, #ff61fe 0%, #ce66ff 42%, #c8ff00 100%);
+}
+
+.brand-gradient-red-purple {
+  background: linear-gradient(90deg, #f80000 0%, #ce66ff 100%);
+}
+
+.brand-gradient-blue {
+  background: linear-gradient(90deg, #31b1ff 0%, #50deff 100%);
+}
+
+/* Chamfered terminal-inspired corner motif (Page 12 & 14) */
+.chamfer-br {
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 14px), calc(100% - 14px) 100%, 0 100%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Clean Off-White A4 Print Styling (Brandbook Page 6 & 11) */
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 14mm;
+  }
+
+  html, body {
+    background: #ffffff !important;
+    color: #1e1d1d !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .print-only-sheet {
+    box-shadow: none !important;
+    border: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    max-width: 100% !important;
+    background: #ffffff !important;
+  }
+}

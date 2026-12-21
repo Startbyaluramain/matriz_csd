@@ -1,0 +1,6 @@
+{
+  "name": "Matriz CSD — Start by Alura EM",
+  "description": "Artefato interativo para estudantes do Ensino Médio preencherem a Matriz CSD, formularem perguntas de pesquisa para colegas e gerarem um documento Word (.docx) estruturado.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
